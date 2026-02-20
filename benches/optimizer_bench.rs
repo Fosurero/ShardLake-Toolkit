@@ -34,5 +34,10 @@ fn bench_vanilla_scan(c: &mut Criterion) {
     });
 }
 
-criterion_group!(benches, bench_index_build, bench_query_intent, bench_vanilla_scan);
+criterion_group!(
+    benches,
+    bench_index_build,
+    bench_query_intent,
+    bench_vanilla_scan
+);
 criterion_main!(benches);

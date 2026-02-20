@@ -24,11 +24,7 @@ async fn main() -> anyhow::Result<()> {
     // ── 1. Generate demo data (all 4 shards, 2 000 blocks) ──────
     let streamer = ShardedStreamer::new("testnet", 100_000_000, vec![0, 1, 2, 3]);
     let (blocks, gen_dur) = streamer.stream_demo(2_000);
-    println!(
-        "Generated {} ShardBlocks in {:.2?}",
-        blocks.len(),
-        gen_dur
-    );
+    println!("Generated {} ShardBlocks in {:.2?}", blocks.len(), gen_dur);
 
     // ── 2. Build the optimizer index ────────────────────────────
     let mut optimizer = QueryOptimizer::new();

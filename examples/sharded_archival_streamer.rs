@@ -66,14 +66,8 @@ async fn main() -> anyhow::Result<()> {
     let all_shard_ids: Vec<u64> = blocks.iter().map(|b| b.shard_id).collect();
     let has_shard_1 = all_shard_ids.contains(&1);
     let has_shard_2 = all_shard_ids.contains(&2);
-    println!(
-        "Shard 1 present: {} (expected: false)",
-        has_shard_1
-    );
-    println!(
-        "Shard 2 present: {} (expected: false)",
-        has_shard_2
-    );
+    println!("Shard 1 present: {} (expected: false)", has_shard_1);
+    println!("Shard 2 present: {} (expected: false)", has_shard_2);
     println!();
 
     // ── Print a few sample blocks ───────────────────────────────

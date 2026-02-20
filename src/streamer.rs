@@ -65,9 +65,7 @@ impl ShardedStreamer {
     /// Requires valid AWS credentials (or S3-compatible endpoint) in the
     /// environment.  For local testing, use [`Self::stream_demo`] instead.
     #[allow(dead_code)]
-    pub fn build_lake_config(
-        &self,
-    ) -> anyhow::Result<near_lake_framework::LakeConfig> {
+    pub fn build_lake_config(&self) -> anyhow::Result<near_lake_framework::LakeConfig> {
         let mut builder = LakeConfigBuilder::default();
         builder = match self.config.network.as_str() {
             "mainnet" => builder.mainnet(),
@@ -158,8 +156,10 @@ impl ShardedStreamer {
                             signer_id: accounts[rng.gen_range(0..accounts.len())].to_string(),
                             receiver_id: accounts[rng.gen_range(0..accounts.len())].to_string(),
                             method_name: Some(method.to_string()),
-                            args_json: Some(format!("{{\"amount\":\"{}\"}}",
-                                rng.gen_range(1..100_000))),
+                            args_json: Some(format!(
+                                "{{\"amount\":\"{}\"}}",
+                                rng.gen_range(1..100_000)
+                            )),
                         }
                     })
                     .collect();

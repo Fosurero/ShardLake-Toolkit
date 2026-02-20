@@ -110,14 +110,23 @@ async fn run_command(
     // ── Header ──────────────────────────────────────────────────
     println!();
     println!("  \x1b[1;36m╔═══════════════════════════════════════════════════════╗\x1b[0m");
-    println!("  \x1b[1;36m║\x1b[0m   \x1b[1;37m🔷  ShardLake Toolkit  v{:<27}\x1b[1;36m║\x1b[0m", env!("CARGO_PKG_VERSION"));
+    println!(
+        "  \x1b[1;36m║\x1b[0m   \x1b[1;37m🔷  ShardLake Toolkit  v{:<27}\x1b[1;36m║\x1b[0m",
+        env!("CARGO_PKG_VERSION")
+    );
     println!("  \x1b[1;36m╚═══════════════════════════════════════════════════════╝\x1b[0m");
     println!();
     println!("  \x1b[1;33mNetwork:\x1b[0m      {}", network);
-    println!("  \x1b[1;33mStart Block:\x1b[0m  {}", format_num(start_block));
+    println!(
+        "  \x1b[1;33mStart Block:\x1b[0m  {}",
+        format_num(start_block)
+    );
     println!("  \x1b[1;33mShards:\x1b[0m       {:?}", shard_ids);
     println!("  \x1b[1;33mQuery:\x1b[0m        \"{}\"", query);
-    println!("  \x1b[1;33mMode:\x1b[0m         Demo ({} simulated blocks per shard)", format_num(num_blocks));
+    println!(
+        "  \x1b[1;33mMode:\x1b[0m         Demo ({} simulated blocks per shard)",
+        format_num(num_blocks)
+    );
     println!();
 
     // ── Stream ──────────────────────────────────────────────────
@@ -258,10 +267,12 @@ async fn run_command(
         optimizer.unique_methods(),
     );
     println!();
-    println!("  \x1b[90mVanilla comparison used {} blocks across all {} shards ({} matches).\x1b[0m",
+    println!(
+        "  \x1b[90mVanilla comparison used {} blocks across all {} shards ({} matches).\x1b[0m",
         format_num(all_blocks.len() as u64),
         total_shards,
-        format_num(van_matches.len() as u64));
+        format_num(van_matches.len() as u64)
+    );
     println!();
 
     Ok(())
